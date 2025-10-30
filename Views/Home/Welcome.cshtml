@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Engineering Courses";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1 class="display-4 text-primary">🎓 Engineering Courses</h1>
+        <p class="lead">Explore our world-class programs</p>
+    </div>
+
+    <div class="card shadow-lg">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Course Name</th>
+                            <th scope="col">Duration</th>
+                            <th scope="col">Available Seats</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var course in ViewBag.Courses)
+                        {
+                            <tr>
+                                <th scope="row">@course.Id</th>
+                                <td><strong>@course.Name</strong></td>
+                                <td>@course.Duration</td>
+                                <td>
+                                    <span class="badge bg-success">@course.Seats Seats</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">ℹ️ Details</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a asp-action="Index" class="btn btn-secondary btn-lg">
+            ⬅️ Back to Home
+        </a>
+    </div>
+</div>

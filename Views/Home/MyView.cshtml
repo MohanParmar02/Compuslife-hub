@@ -1,0 +1,162 @@
+@{
+    ViewData["Title"] = "Campus Life Hub";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="card-body text-white text-center p-5">
+            <img src="@ViewBag.ImageUrl" alt="Time of day" class="img-fluid rounded mb-3" style="max-height: 200px; object-fit: cover; width: 100%;">
+            <h1 class="display-4 fw-bold">@ViewBag.Greeting</h1>
+            <p class="lead">Current Time: @ViewBag.CurrentTime</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">🏛️ @ViewBag.CollegeName</h2>
+                    <p class="card-text">
+                        <strong>Established:</strong> @ViewBag.Established<br>
+                        <strong>Location:</strong> @ViewBag.Location<br>
+                        <strong>Accreditation:</strong> NAAC A+ Grade<br>
+                        <strong>Motto:</strong> "Innovation, Excellence, Leadership"
+                    </p>
+                    
+                    <a asp-action="Welcome" class="btn btn-primary btn-lg mt-3">
+                        ➡️ Explore Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5>🍪 Cookie Demo</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="SetCookie" method="get" class="mb-2">
+                        <div class="input-group">
+                            <input type="text" name="studentName" class="form-control" placeholder="Your Name" required>
+                            <button type="submit" class="btn btn-success">Save Cookie</button>
+                        </div>
+                    </form>
+                    <a asp-action="GetCookie" class="btn btn-outline-success btn-sm">Read Cookie</a>
+                    @if (ViewBag.CookieData != null)
+                    {
+                        <div class="alert alert-success mt-2">@ViewBag.CookieData</div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h5>📄 Session Demo</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="SetSession" method="get" class="mb-2">
+                        <div class="input-group">
+                            <input type="number" name="studentId" class="form-control" placeholder="Student ID" required>
+                            <button type="submit" class="btn btn-info">Save Session</button>
+                        </div>
+                    </form>
+                    <a asp-action="GetSession" class="btn btn-outline-info btn-sm">Read Session</a>
+                    @if (ViewBag.SessionData != null)
+                    {
+                        <div class="alert alert-info mt-2">@ViewBag.SessionData</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header bg-warning">
+                    <h5>🔍 Query String Filter</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="FilterByDepartment" method="get" class="row g-3">
+                        <div class="col-md-6">
+                            <select name="dept" class="form-select">
+                                <option value="Computer Engineering">Computer Engineering</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="Mechanical">Mechanical Engineering</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" name="semester" class="form-control" placeholder="Semester" min="1" max="8">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-warning w-100">Filter</button>
+                        </div>
+                    </form>
+                    @if (ViewBag.FilterData != null)
+                    {
+                        <div class="alert alert-warning mt-3">@ViewBag.FilterData</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h5>➕ Student Registration (Hidden Field Demo)</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="SubmitStudent" method="post" class="row g-3">
+                        <input type="hidden" name="hiddenToken" value="SECRET_TOKEN_12345" />
+                        
+                        <div class="col-md-4">
+                            <input type="text" name="FirstName" class="form-control" placeholder="First Name" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" name="MiddleName" class="form-control" placeholder="Middle Name (Optional)">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" name="LastName" class="form-control" placeholder="Last Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" name="Email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" name="Department" class="form-control" placeholder="Department" required>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-danger w-100">Register</button>
+                        </div>
+                    </form>
+                    @if (ViewBag.SubmitResult != null)
+                    {
+                        <div class="alert alert-danger mt-3">@ViewBag.SubmitResult</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <a asp-action="GetCollegeNews" class="btn btn-primary btn-lg">
+                        📰 Load Latest News (Async Demo)
+                    </a>
+                    @if (ViewBag.News != null)
+                    {
+                        <div class="alert alert-primary mt-3">@ViewBag.News</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
